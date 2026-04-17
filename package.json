@@ -1,0 +1,22 @@
+{
+  "name": "sha256-express-demo",
+  "version": "1.0.0",
+  "description": "Demo SHA-256 hashing built with Express",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node --watch app.js"
+  },
+  "keywords": [
+    "express",
+    "sha256",
+    "crypto",
+    "demo"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^5.1.0"
+  }
+}

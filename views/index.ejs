@@ -1,0 +1,113 @@
+<%
+  const currentInputText = typeof inputText === "undefined" ? "" : inputText;
+  const currentSalt = typeof salt === "undefined" ? "" : salt;
+  const currentExpectedHash = typeof expectedHash === "undefined" ? "" : expectedHash;
+  const currentResultHash = typeof resultHash === "undefined" ? "" : resultHash;
+  const currentVerifyAlertClass = typeof verifyAlertClass === "undefined" ? "" : verifyAlertClass;
+  const currentVerifyMessage = typeof verifyMessage === "undefined" ? "" : verifyMessage;
+  const currentMessage = typeof message === "undefined" ? "" : message;
+  const currentError = typeof error === "undefined" ? "" : error;
+  const currentOriginalLength = typeof originalLength === "undefined" ? 0 : originalLength;
+  const currentHashLength = typeof hashLength === "undefined" ? 64 : hashLength;
+  const currentSaltDisplay = currentSalt && currentSalt.trim() ? currentSalt : "Không dùng";
+%>
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Minh họa SHA-256 với Express</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="hero">
+        <p class="eyebrow">Express và thư viện mật mã của Node.js</p>
+        <h1>Demo giải thuật SHA-256</h1>
+        <p class="hero-copy">
+          Dự án này mô phỏng theo luồng mẫu của ứng dụng AES hiện có, nhưng đổi sang SHA-256
+          để thấy rõ đây là phép băm một chiều, không phải giải mã.
+        </p>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Nhập dữ liệu thử nghiệm</h2>
+          <p>
+            Băm một chuỗi bất kỳ để nhận về giá trị hash 64 ký tự hexa. Bạn cũng có thể thêm
+            salt để thấy cùng một đầu vào nhưng salt khác nhau sẽ cho ra kết quả khác nhau.
+          </p>
+        </div>
+
+        <% if (currentError) { %>
+          <div class="alert alert-error"><%= currentError %></div>
+        <% } %>
+
+        <% if (currentMessage) { %>
+          <div class="alert alert-info"><%= currentMessage %></div>
+        <% } %>
+
+        <% if (currentVerifyMessage) { %>
+          <div class="alert <%= currentVerifyAlertClass %>"><%= currentVerifyMessage %></div>
+        <% } %>
+
+        <form method="post" action="/" class="stack-form">
+          <label for="inputText">Văn bản đầu vào</label>
+          <textarea id="inputText" name="inputText" rows="7" placeholder="Ví dụ: Xin chào SHA-256"><%= currentInputText %></textarea>
+
+          <label for="salt">Salt</label>
+          <input
+            id="salt"
+            name="salt"
+            type="text"
+            value="<%= currentSalt %>"
+            placeholder="Ví dụ: SE362-demo"
+          />
+
+          <label for="expectedHash">Giá trị SHA-256 cần đối chiếu</label>
+          <input
+            id="expectedHash"
+            name="expectedHash"
+            type="text"
+            value="<%= currentExpectedHash %>"
+            placeholder="Dán vào chuỗi SHA-256 gồm 64 ký tự hexa"
+          />
+
+          <div class="actions">
+            <button class="btn btn-primary" type="submit" name="actionType" value="hash">Băm SHA-256</button>
+            <button class="btn btn-secondary" type="submit" name="actionType" value="verify">Kiểm tra hash</button>
+          </div>
+        </form>
+
+        <div class="result-grid">
+          <article class="result-card">
+            <h3>Kết quả SHA-256</h3>
+            <textarea rows="5" readonly><%= currentResultHash %></textarea>
+            <div class="meta-row">
+              <span>Độ dài đầu vào: <strong><%= currentOriginalLength %></strong> ký tự</span>
+              <span>Độ dài hash: <strong><%= currentHashLength %></strong> ký tự</span>
+              <span>Salt hiện tại: <strong><%= currentSaltDisplay %></strong></span>
+            </div>
+
+            <% if (currentResultHash) { %>
+              <form method="post" action="/download">
+                <input type="hidden" name="resultHash" value="<%= currentResultHash %>" />
+                <button class="btn btn-dark" type="submit">Tải file kết quả</button>
+              </form>
+            <% } %>
+          </article>
+
+          <article class="result-card note-card">
+            <h3>Lưu ý học thuật</h3>
+            <ul>
+              <li>SHA-256 là hàm băm một chiều, không có nút giải mã.</li>
+              <li>Cùng một đầu vào sẽ luôn cho cùng một kết quả nếu salt không đổi.</li>
+              <li>Chỉ cần thay đổi 1 ký tự hoặc đổi salt, giá trị hash sẽ thay đổi rất lớn.</li>
+              <li>Trong demo này, hệ thống nối <strong>văn bản + salt</strong> rồi mới băm.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
